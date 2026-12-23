@@ -1,15 +1,1 @@
-<svg id="svgMain" width="512" height="512" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" id="sStart" stop-color="#f7f782"></stop>
-            <stop offset="100%" id="sEnd" stop-color="#1f1e14"></stop>
-          </linearGradient>
-          <filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0.5" stdDeviation="0.8" flood-color="rgba(0,0,0,0.7)"></feDropShadow>
-          </filter>
-        </defs>
-        <rect id="elRect" x="0.5" y="0.5" width="23" height="23" rx="5.60" ry="5.60" fill="#8d8eff" stroke="#ffffff" stroke-width="0.9"></rect>
-        <circle id="elCirc" cx="12" cy="12" r="11.5" fill="#8d8eff" style="display:none"></circle>
-        <path id="elGeo" d="M 20.5,12 A 8.5,8.5 0 1 0 3.5,12 A 8.5,8.5 0 1 0 20.5,12 Z M 17.95,12 A 5.949999999999999,5.949999999999999 0 1 1 6.050000000000001,12 A 5.949999999999999,5.949999999999999 0 1 1 17.95,12 Z" fill="url(#g1)"></path>
-        <g id="elSlot"><text x="12" y="12" dy="0.38em" text-anchor="middle" font-weight="900" font-size="3.39" fill="#FFFFFF">ICO</text></g>
-      </svg>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 24 24"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f4c81"/><stop offset="1" stop-color="#2a9fd6"/></linearGradient><filter id="ms" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy=".5" stdDeviation=".6" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="mc"><rect width="24" height="24" rx="0"/></clipPath></defs><g clip-path="url(#mc)"><rect width="24" height="24" fill="url(#mg)"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#7fd3f2" stroke-width="0.896" opacity=".6"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#7fd3f2" stroke-width="0.896" opacity=".6"/><circle cx="12" cy="12" r="9.6" fill="none" stroke="#7fd3f2" stroke-width="0.896" opacity=".6"/><circle cx="12" cy="12" r="12.8" fill="none" stroke="#7fd3f2" stroke-width="0.896" opacity=".6"/><circle cx="12" cy="12" r="16" fill="none" stroke="#7fd3f2" stroke-width="0.896" opacity=".6"/></g><g><path fill-rule="evenodd" d="M7.81 6.23A4.2 4.2 0 1 1 16.19 6.23A4.2 4.2 0 1 1 18.78 14.20A4.2 4.2 0 1 1 12.00 19.13A4.2 4.2 0 1 1 5.22 14.20A4.2 4.2 0 1 1 7.81 6.23zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z" fill="#ffffff" transform="translate(5.04 5.04) scale(0.58)"/></g></svg>

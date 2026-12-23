@@ -1,44 +1,10 @@
-# ICON-GENERATOR
+# Icon 產生器
 
-> 一個 Progressive Web App
+用 AI 生成或自己設計 App 圖示，存成 iPhone 與 PWA 用的 PNG、SVG。
+合併自 `icon`（手動設計）與 `icon-ai`（AI 生成）。
 
-## 📦 包含檔案
+網址：https://kftseng2oo1.github.io/icon/
 
-- `icon-192.png`
-- `icon-512.png`
-- `manifest.json`
-- `sw.js`
-- `index.html`
-- `icon.svg`
-- `icon-maskable.svg`
-- `offline.html`
-
-## 🚀 部署到 GitHub Pages
-
-```bash
-git init
-git add .
-git commit -m "init: ICON-GENERATOR PWA"
-git branch -M main
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
-
-然後在 GitHub repo → **Settings → Pages** → Source 選 `main` 分支，等待幾分鐘後即可訪問。
-
-## 📱 安裝 PWA
-
-在支援的瀏覽器（Chrome / Edge / Safari iOS）中打開網頁，  
-點擊「**安裝**」或「**加入主畫面**」即可將此 App 安裝到裝置。
-
-## ⚙ 技術規格
-
-| 項目 | 值 |
-|------|-----|
-| display | standalone |
-| theme_color | #1a73e8 |
-| lang | zh-TW |
-| scope | /icon/ |
-
----
-*由 [PWA 打包神器](https://github.com) 自動生成*
+- `index.html`：整個 App（單檔，無外部套件）
+- `sw.js`：網路優先、離線用快取。改版時把 `CACHE` 的 `v2` 往上加
+- AI 生成走 `arcar.kftseng2oo1.workers.dev`

@@ -1,799 +1,377 @@
 <!DOCTYPE html>
-<html lang="zh-TW"><head><!-- PWA Meta — auto-injected by PWA 打包神器 -->
+<html lang="zh-Hant-TW">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-
-
-
-
-<title>Icon Generator Pro</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Syne:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Icon 產生器</title>
+<meta name="description" content="用 AI 生成或自己設計 App 圖示，直接存成 iPhone 與 PWA 用的 PNG、SVG">
+<meta name="theme-color" content="#f3f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161a21" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Icon">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <style>
-:root {
-  --bg:#0d0f14; --sur:#13161d; --sur2:#1a1e27; --sur3:#212633;
-  --bd:rgba(255,255,255,0.07); --bdhv:rgba(255,255,255,0.14);
-  --acc:#7c6dfa; --txt:#e8eaf0; --txt2:#8892a4; --txt3:#4d5566;
-  --r:8px;
-  --sft: env(safe-area-inset-top,0px);
-  --sfb: env(safe-area-inset-bottom,0px);
-}
+:root{--bg:#f3f5f8;--panel:#fff;--ink:#17202e;--mute:#5b6678;--line:#d5dbe4;--soft:#e7ebf1;--act:#1f4fd8;--act-ink:#fff;--act-soft:#e2e9fc;--bad:#b3261e;--ok:#17694a}
+@media(prefers-color-scheme:dark){:root{--bg:#161a21;--panel:#1f252e;--ink:#eef2f7;--mute:#a3aec0;--line:#38414f;--soft:#2a323d;--act:#8fb0ff;--act-ink:#10204c;--act-soft:#2a3960;--bad:#ff9c94;--ok:#7fd9b2}}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{height:100%;overscroll-behavior:none}
-body{
-  font-family:'Syne',sans-serif;background:var(--bg);color:var(--txt);
-  display:flex;flex-direction:column;min-height:100vh;
-  padding-top:var(--sft);
-}
-
-/* topbar */
-.topbar{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:12px 18px;background:var(--sur);border-bottom:1px solid var(--bd);
-  flex-shrink:0;
-}
-.topbar-title{font-size:14px;font-weight:700;display:flex;align-items:center;gap:9px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 8px var(--acc)}
-.topbar-badge{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);letter-spacing:.08em;text-transform:uppercase}
-
-/* layout */
-.main{display:flex;flex:1;min-height:0;overflow:hidden}
-
-/* controls */
-.ctrl{
-  width:300px;min-width:260px;
-  background:var(--sur);border-right:1px solid var(--bd);
-  overflow-y:auto;overflow-x:hidden;
-  padding:16px;display:flex;flex-direction:column;gap:0;
-  -webkit-overflow-scrolling:touch;
-}
-.ctrl::-webkit-scrollbar{width:3px}
-.ctrl::-webkit-scrollbar-thumb{background:var(--sur3);border-radius:2px}
-
-/* section label */
-.sec{
-  font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.14em;
-  text-transform:uppercase;color:var(--txt3);
-  margin:14px 0 8px;display:flex;align-items:center;gap:8px;
-}
-.sec::after{content:'';flex:1;height:1px;background:var(--bd)}
-
-/* field */
-.fld{margin-bottom:10px}
-.flb{
-  font-size:11px;font-weight:600;color:var(--txt2);
-  margin-bottom:5px;display:flex;justify-content:space-between;
-}
-.flb em{font-style:normal;font-family:'DM Mono',monospace;color:var(--acc);font-size:10px}
-
-/* range */
-input[type=range]{
-  width:100%;height:4px;-webkit-appearance:none;
-  background:var(--sur3);border-radius:4px;outline:none;cursor:pointer;
-  padding:12px 0;margin:-12px 0;background-clip:content-box;display:block;
-}
-input[type=range]::-webkit-slider-thumb{
-  -webkit-appearance:none;width:22px;height:22px;border-radius:50%;
-  background:var(--acc);box-shadow:0 0 8px rgba(124,109,250,.5);cursor:pointer;
-}
-
-/* color field */
-.colf{
-  display:flex;align-items:center;gap:8px;
-  background:var(--sur2);border:1px solid var(--bd);border-radius:var(--r);
-  padding:8px 10px;cursor:pointer;min-height:44px;
-}
-.colf:active{border-color:var(--bdhv)}
-.swch{
-  width:20px;height:20px;border-radius:4px;flex-shrink:0;
-  border:1px solid rgba(255,255,255,.15);position:relative;overflow:hidden;
-}
-.swch input[type=color]{
-  position:absolute;inset:-4px;opacity:0;cursor:pointer;width:140%;height:140%;
-}
-.chex{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);flex:1}
-
-/* toggle row */
-.togrow{
-  display:flex;align-items:center;justify-content:space-between;
-  padding:10px;background:var(--sur2);border:1px solid var(--bd);
-  border-radius:var(--r);cursor:pointer;min-height:44px;user-select:none;
-}
-.togl{width:36px;height:20px;background:var(--sur3);border-radius:10px;position:relative;transition:background .2s;flex-shrink:0}
-.togl.on{background:var(--acc)}
-.togl::after{content:'';position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .2s}
-.togl.on::after{transform:translateX(16px)}
-
-/* pill row */
-.pills{display:flex;gap:5px;flex-wrap:wrap}
-.pil{
-  padding:7px 12px;background:var(--sur2);border:1px solid var(--bd);
-  border-radius:20px;font-size:11px;font-weight:600;color:var(--txt2);
-  cursor:pointer;user-select:none;min-height:36px;display:flex;align-items:center;
-  transition:all .15s;
-}
-.pil.on{background:rgba(124,109,250,.15);border-color:var(--acc);color:var(--acc)}
-
-/* text input */
-input[type=text]{
-  width:100%;padding:10px;background:var(--sur2);
-  border:1px solid var(--bd);border-radius:var(--r);
-  color:var(--txt);font-family:'Syne',sans-serif;font-size:14px;font-weight:700;
-  text-align:center;outline:none;min-height:44px;
-}
-input[type=text]:focus{border-color:var(--acc)}
-
-/* shape grid */
-.sgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}
-.sbtn{
-  aspect-ratio:1;background:var(--sur2);border:1px solid var(--bd);
-  border-radius:var(--r);display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;padding:5px 3px;
-  cursor:pointer;user-select:none;transition:all .15s;
-}
-.sbtn.on{border-color:var(--acc);background:rgba(124,109,250,.12)}
-.sbtn svg{width:22px;height:22px}
-.slbl{font-size:8px;font-family:'DM Mono',monospace;color:var(--txt3);text-align:center}
-.sbtn.on .slbl{color:var(--acc)}
-
-/* actions */
-.acts{margin-top:16px;display:flex;flex-direction:column;gap:8px;padding-bottom:12px}
-.btn{
-  padding:14px;border:none;border-radius:var(--r);
-  font-family:'Syne',sans-serif;font-size:12px;font-weight:700;
-  letter-spacing:.04em;cursor:pointer;display:flex;align-items:center;
-  justify-content:center;gap:8px;min-height:48px;
-}
-.btn:active{opacity:.85;transform:scale(.97)}
-.btnp{background:var(--acc);color:#fff;box-shadow:0 4px 16px rgba(124,109,250,.3)}
-.btns{background:var(--sur2);color:var(--txt2);border:1px solid var(--bd)}
-
-/* preview */
-.prev{flex:1;display:flex;flex-direction:column;background:var(--bg);overflow:hidden;min-width:0}
-.prevtb{
-  display:flex;align-items:center;gap:8px;padding:10px 14px;
-  background:var(--sur);border-bottom:1px solid var(--bd);flex-shrink:0;flex-wrap:wrap;
-}
-.prevlb{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase}
-.bgrow{display:flex;gap:5px;margin-left:auto}
-.bgpil{
-  padding:5px 10px;border-radius:20px;font-size:10px;font-family:'DM Mono',monospace;
-  cursor:pointer;border:1px solid transparent;color:var(--txt3);user-select:none;
-  min-height:30px;display:flex;align-items:center;
-}
-.bgpil.on{background:var(--sur2);border-color:var(--bd);color:var(--txt)}
-
-.stage{
-  flex:1;display:flex;flex-direction:column;align-items:center;
-  justify-content:center;gap:24px;padding:24px 16px;transition:background .3s;overflow:hidden;
-}
-.stage.dark{background:#0d0f14}
-.stage.mid{background:#3a3a4a}
-.stage.lite{background:#e8eaf0}
-.stage.wht{background:#fff}
-
-#svgMain{filter:drop-shadow(0 16px 48px rgba(0,0,0,.6));max-width:100%;height:auto}
-
-.szrow{display:flex;align-items:flex-end;gap:14px}
-.szitem{display:flex;flex-direction:column;align-items:center;gap:5px}
-.szlb{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3)}
-
-.infobar{
-  display:flex;align-items:center;gap:14px;padding:7px 14px;
-  background:var(--sur);border-top:1px solid var(--bd);flex-shrink:0;flex-wrap:wrap;
-  padding-bottom:calc(7px + var(--sfb));
-}
-.inf{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);display:flex;gap:5px}
-.inf b{font-weight:400;color:var(--txt2)}
-
-/* toast */
-.toast{
-  position:fixed;bottom:calc(20px + var(--sfb));left:50%;
-  transform:translateX(-50%) translateY(60px);
-  background:var(--sur2);border:1px solid var(--bd);color:var(--txt);
-  padding:10px 18px;border-radius:30px;font-size:12px;font-weight:600;
-  box-shadow:0 8px 30px rgba(0,0,0,.5);
-  transition:transform .3s cubic-bezier(.34,1.56,.64,1);
-  z-index:1000;white-space:nowrap;pointer-events:none;
-}
-.toast.show{transform:translateX(-50%) translateY(0)}
-
-/* mobile */
-@media(max-width:640px){
-  .main{flex-direction:column}
-  .ctrl{width:100%;min-width:0;border-right:none;border-bottom:1px solid var(--bd);max-height:58vh}
-  .prev{min-height:38vh}
-  .szrow{display:none}
-  .topbar-badge{display:none}
-}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;padding-bottom:calc(88px + env(safe-area-inset-bottom))}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--act);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+header{padding:calc(12px + env(safe-area-inset-top)) 0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:20px;font-weight:700}
+.seg{display:flex;background:var(--soft);border-radius:10px;padding:3px}
+.seg button{padding:7px 14px;border-radius:8px;font-size:15px;color:var(--mute);min-height:38px;white-space:nowrap}
+.seg [aria-pressed=true]{background:var(--panel);color:var(--ink);font-weight:600}
+.stagebox{position:sticky;top:0;z-index:5;background:var(--bg);padding:env(safe-area-inset-top) 0 10px}
+.stage{position:relative;border-radius:18px;overflow:hidden;color:#fff;display:flex;align-items:center;justify-content:center;gap:26px;padding:22px 16px;min-height:216px;background:#33415c}
+.stage.pale{color:#17202e}
+.big{width:168px;height:168px;flex:none;position:relative}
+.big img{width:100%;height:100%;display:block}
+.home{display:grid;grid-template-columns:58px 58px;gap:8px 16px;text-align:center}
+.home .m{width:58px;height:58px;border-radius:13.2px;overflow:hidden;background:rgba(255,255,255,.2)}
+.pale .home .m{background:rgba(23,32,46,.12)}
+.home img{width:58px;height:58px;display:block}
+.home .t{font-size:11px;line-height:16px;height:16px;margin:3px -8px 0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.sm{display:flex;align-items:center;justify-content:center;background:none!important;border-radius:0!important}
+.sm img{border-radius:22.5%}
+.sm.a img{width:32px;height:32px}.sm.b img{width:16px;height:16px}
+.empty{position:absolute;inset:0;border:2px dashed currentColor;border-radius:38px;opacity:.8;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;line-height:1.6;padding:14px}
+.wp{display:flex;gap:4px;position:absolute;right:6px;bottom:4px}
+.wp button{width:32px;height:32px;display:flex;align-items:center;justify-content:center}
+.wp i{width:16px;height:16px;border-radius:50%;border:2px solid currentColor;opacity:.75}
+.wp [aria-pressed=true] i{opacity:1;box-shadow:0 0 0 2px currentColor}
+.sec{margin:18px 0 0}
+.lab{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;font-weight:600;margin-bottom:8px}
+.lab span{font-weight:400;color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 13px;min-height:40px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:15px}
+.chip[aria-pressed=true]{background:var(--act-soft);border-color:var(--act);color:var(--act);font-weight:600}
+textarea,input[type=text]{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:16px}
+textarea{min-height:84px;resize:vertical;display:block}
+.scroll{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:3px 16px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+.pal{width:64px;font-size:13px;text-align:center;color:var(--mute);padding:3px 0}
+.pal b{display:block;width:46px;height:46px;border-radius:11px;margin:0 auto 4px;border:1px solid var(--line)}
+.pal[aria-pressed=true]{color:var(--act);font-weight:600}
+.pal[aria-pressed=true] b{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--act)}
+.pal .auto{display:flex;align-items:center;justify-content:center;background:var(--panel);font-weight:400}
+.tabs{display:flex;border-bottom:1px solid var(--line);margin-top:8px}
+.tabs button{flex:1;padding:10px 4px;min-height:44px;color:var(--mute);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs [aria-selected=true]{color:var(--ink);font-weight:600;border-color:var(--act)}
+.colors{display:flex;gap:18px;flex-wrap:wrap}
+.col{position:relative;display:flex;align-items:center;gap:9px;min-height:44px;font-size:15px}
+.col b{width:40px;height:40px;border-radius:10px;border:1px solid var(--line)}
+.col input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.col:focus-within{outline:3px solid var(--act);outline-offset:3px;border-radius:10px}
+input[type=range]{width:100%;height:32px;accent-color:var(--act);display:block}
+.shapes{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}
+.shapes button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 0 5px;font-size:12px;color:var(--mute)}
+.shapes svg{width:28px;height:28px;display:block;margin:0 auto 3px;fill:var(--ink)}
+.shapes [aria-pressed=true]{border-color:var(--act);background:var(--act-soft);color:var(--act);font-weight:600}
+.shapes [aria-pressed=true] svg{fill:var(--act)}
+.btn{display:block;width:100%;min-height:50px;border-radius:12px;font-weight:600;font-size:17px;background:var(--act);color:var(--act-ink);padding:10px 16px}
+.btn.sec2{background:var(--soft);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.msg{min-height:24px;margin-top:10px;font-size:15px;color:var(--mute)}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:8;background:var(--bg);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bar .wrap{display:flex;gap:10px}
+.shade{position:fixed;inset:0;background:rgba(10,15,25,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet h2{font-size:19px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.x{min-width:44px;min-height:44px;color:var(--act);font-weight:600}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row img{width:44px;height:44px;flex:none;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/12px 12px}
+.row div{flex:1;min-width:0;font-size:16px;font-weight:600;line-height:1.35}
+.row small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.row button{flex:none;min-height:42px;padding:0 16px;border-radius:10px;background:var(--act-soft);color:var(--act);font-weight:600}
+.row button:disabled{opacity:.45}
+.note{font-size:14px;color:var(--mute);margin-top:8px}
+#hold{align-items:center;padding:20px}
+#hold .sheet{border-radius:18px;text-align:center}
+#hold img{width:220px;max-width:70vw;margin:8px auto 12px;display:block;-webkit-touch-callout:default;-webkit-user-select:auto;user-select:auto}
+@media(max-width:379px){.big{width:136px;height:136px}.stage{gap:18px}.home{column-gap:12px}}
+@media(max-height:620px) and (max-width:839px){.stagebox{position:static}}
+@media(min-width:840px){.cols{display:grid;grid-template-columns:420px 1fr;gap:36px;align-items:start}.stagebox{padding-top:8px}.stage{min-height:320px}.scroll{flex-wrap:wrap;overflow:visible;margin:0;padding:0}.shade{align-items:center}.sheet{border-radius:18px}}
 </style>
-<meta name="application-name" content="ICON-GENERATOR"><meta name="description" content=""><meta name="theme-color" content="#1a73e8"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="ICON"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('sw.js')
-        .then(r => console.log('[SW] registered:', r.scope))
-        .catch(e => console.warn('[SW] registration failed:', e));
-    });
-  }</script></head>
+</head>
 <body>
-
-<div class="topbar">
-  <div class="topbar-title"><div class="dot"></div>Icon Generator Pro</div>
-  <div class="topbar-badge">SVG · 24px Grid</div>
-</div>
-
-<div class="main">
-
-  <!-- ── Controls ── -->
-  <div class="ctrl">
-
-    <div class="sec">底座 Base</div>
-
-    <!-- show circle toggle -->
-    <div class="fld">
-      <div class="togrow" id="tog-showCircle">
-        <span style="font-size:12px;font-weight:600;color:var(--txt2)">外圍底座</span>
-        <div class="togl on"></div>
-      </div>
-    </div>
-
-    <!-- base color -->
-    <div class="fld">
-      <div class="flb">底座顏色</div>
-      <div class="colf" id="wrap-circleColor">
-        <div class="swch" style="background:#8d8eff"><input type="color" id="circleColor" value="#8d8eff"></div>
-        <div class="chex" id="hex-circleColor">#8D8EFF</div>
-      </div>
-    </div>
-
-    <!-- corner radius -->
-    <div class="fld">
-      <div class="flb">圓角 <em id="v-corner">2</em></div>
-      <input type="range" id="r-corner" min="0" max="45" step="1" value="2">
-    </div>
-
-    <!-- stroke width -->
-    <div class="fld">
-      <div class="flb">描邊寬度 <em id="v-stroke">0.0</em></div>
-      <input type="range" id="r-stroke" min="0" max="2" step="0.1" value="0">
-    </div>
-
-    <!-- stroke color -->
-    <div class="fld">
-      <div class="flb">描邊顏色</div>
-      <div class="colf" id="wrap-strokeColor">
-        <div class="swch" style="background:#ffffff"><input type="color" id="strokeColor" value="#ffffff"></div>
-        <div class="chex" id="hex-strokeColor">#FFFFFF</div>
-      </div>
-    </div>
-
-    <div class="sec">幾何層 Geo</div>
-
-    <!-- geo style pills -->
-    <div class="fld">
-      <div class="flb">樣式</div>
-      <div class="pills" id="pills-geoStyle">
-        <div class="pil on" data-v="star">星形</div>
-        <div class="pil" data-v="poly">多邊形</div>
-        <div class="pil" data-v="ring">環形</div>
-        <div class="pil" data-v="none">隱藏</div>
-      </div>
-    </div>
-
-    <!-- grad start -->
-    <div class="fld">
-      <div class="flb">漸層起始</div>
-      <div class="colf" id="wrap-gradStart">
-        <div class="swch" style="background:#D4D486"><input type="color" id="gradStart" value="#D4D486"></div>
-        <div class="chex" id="hex-gradStart">#D4D486</div>
-      </div>
-    </div>
-
-    <!-- grad end -->
-    <div class="fld">
-      <div class="flb">漸層結束</div>
-      <div class="colf" id="wrap-gradEnd">
-        <div class="swch" style="background:#808000"><input type="color" id="gradEnd" value="#808000"></div>
-        <div class="chex" id="hex-gradEnd">#808000</div>
-      </div>
-    </div>
-
-    <!-- points -->
-    <div class="fld">
-      <div class="flb">頂點數 <em id="v-pts">8</em></div>
-      <input type="range" id="r-pts" min="3" max="20" step="1" value="8">
-    </div>
-
-    <!-- ratio -->
-    <div class="fld">
-      <div class="flb">內縮比例 <em id="v-ratio">0.70</em></div>
-      <input type="range" id="r-ratio" min="0.2" max="1.0" step="0.05" value="0.7">
-    </div>
-
-    <!-- rotation -->
-    <div class="fld">
-      <div class="flb">旋轉 <em id="v-rot">0</em>°</div>
-      <input type="range" id="r-rot" min="0" max="360" step="1" value="0">
-    </div>
-
-    <div class="sec">核心 Core</div>
-
-    <!-- core type pills -->
-    <div class="fld">
-      <div class="flb">類型</div>
-      <div class="pills" id="pills-coreType">
-        <div class="pil" data-v="icon">圖案</div>
-        <div class="pil on" data-v="text">文字</div>
-        <div class="pil" data-v="none">隱藏</div>
-      </div>
-    </div>
-
-    <!-- icon box -->
-    <div id="box-icon" style="display:none">
-      <div class="fld">
-        <div class="sgrid" id="shapeGrid"></div>
-      </div>
-      <div class="fld">
-        <div class="flb">填充顏色</div>
-        <div class="colf" id="wrap-iconColor">
-          <div class="swch" style="background:#FFFF00"><input type="color" id="iconColor" value="#FFFF00"></div>
-          <div class="chex" id="hex-iconColor">#FFFF00</div>
-        </div>
-      </div>
-      <div class="fld">
-        <div class="flb">尺寸 <em id="v-isize">0.45</em></div>
-        <input type="range" id="r-isize" min="0.2" max="0.9" step="0.01" value="0.45">
-      </div>
-      <div class="fld">
-        <div class="flb">垂直偏移 <em id="v-iy">0.0</em></div>
-        <input type="range" id="r-iy" min="-3" max="3" step="0.1" value="0">
-      </div>
-      <div class="fld">
-        <div class="togrow" id="tog-iconShadow">
-          <span style="font-size:12px;font-weight:600;color:var(--txt2)">陰影效果</span>
-          <div class="togl"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- text box -->
-    <div id="box-text">
-      <div class="fld">
-        <div class="flb">文字內容</div>
-        <input type="text" id="innerText" value="AA" maxlength="3">
-      </div>
-      <div class="fld">
-        <div class="flb">文字顏色</div>
-        <div class="colf" id="wrap-textColor">
-          <div class="swch" style="background:#FFFFFF"><input type="color" id="textColor" value="#FFFFFF"></div>
-          <div class="chex" id="hex-textColor">#FFFFFF</div>
-        </div>
-      </div>
-      <div class="fld">
-        <div class="flb">字體大小 <em id="v-fs">6</em></div>
-        <input type="range" id="r-fs" min="2" max="12" step="0.5" value="6">
-      </div>
-    </div>
-
-    <div class="acts">
-      <button class="btn btnp" id="btn-copy">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path></svg>
-        複製 SVG 代碼
-      </button>
-      <button class="btn btns" id="btn-dl">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-        下載 512px SVG
-      </button>
-    </div>
-
-  </div><!-- /ctrl -->
-
-  <!-- ── Preview ── -->
-  <div class="prev">
-    <div class="prevtb">
-      <div class="prevlb">預覽</div>
-      <div class="bgrow" id="bgrow">
-        <div class="bgpil on" data-v="dark">暗</div>
-        <div class="bgpil" data-v="mid">灰</div>
-        <div class="bgpil" data-v="lite">淺</div>
-        <div class="bgpil" data-v="wht">白</div>
-      </div>
-    </div>
-
-    <div class="stage dark" id="stage">
-      <svg id="svgMain" width="220" height="220" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" id="sStart" stop-color="#D4D486"></stop>
-            <stop offset="100%" id="sEnd" stop-color="#808000"></stop>
-          </linearGradient>
-          <filter id="fShadow" x="-30%" y="-30%" width="160%" height="160%">
-            <feDropShadow dx="0" dy="0.5" stdDeviation="0.8" flood-color="rgba(0,0,0,0.7)"></feDropShadow>
-          </filter>
-        </defs>
-        <rect id="elRect" x="0.5" y="0.5" width="23" height="23" rx="0.5" ry="0.5" fill="#8d8eff"></rect>
-        <circle id="elCirc" cx="12" cy="12" r="11.5" fill="#8d8eff" style="display:none"></circle>
-        <path id="elGeo" d="" fill="url(#g1)"></path>
-        <g id="elSlot"></g>
-      </svg>
-
-      <div class="szrow" id="szrow"></div>
-    </div>
-
-    <div class="infobar">
-      <div class="inf">座標系 <b>24×24</b></div>
-      <div class="inf">輸出 <b>512px</b></div>
-      <div class="inf">格式 <b>SVG</b></div>
-      <div class="inf">頂點 <b id="inf-pts">–</b></div>
-    </div>
+<div class="wrap">
+<header><h1>Icon 產生器</h1>
+<div class="seg" id="mode"><button data-v="ai">AI 生成</button><button data-v="make">自己設計</button></div></header>
+<div class="cols">
+<div class="stagebox"><div class="stage" id="stage">
+  <div class="wp" id="wp"><button data-v="tint" aria-label="深色桌布"><i style="background:#2b3a55"></i></button><button data-v="pale" aria-label="淺色桌布"><i style="background:#f3f5f8"></i></button></div>
+  <div class="big"><img id="pBig" alt="目前的圖示"><div class="empty" id="empty">寫下描述<br>圖示會出現在這裡</div></div>
+  <div class="home" aria-hidden="true">
+    <div><div class="m"><img id="pHome" alt=""></div><div class="t" >我的 App</div></div>
+    <div><div class="m"></div><div class="t">主畫面</div></div>
+    <div class="m sm a"><img id="p32" alt=""></div><div class="m sm b"><img id="p16" alt=""></div>
   </div>
+</div></div>
 
-</div><!-- /main -->
+<main>
+<section id="ai">
+  <div class="sec" style="margin-top:8px"><label class="lab" for="desc">想要什麼圖示</label>
+  <textarea id="desc" placeholder="例如：一隻戴眼鏡的貓頭鷹站在書本上"></textarea><p class="msg" id="msg" role="status" style="margin-top:6px"></p></div>
+  <button class="btn sec2" id="toMake" hidden>拿這張圖加上文字或圖案</button>
+  <div class="sec"><div class="lab">從主題開始</div><div class="chips scroll" id="themes"></div></div>
+  <div class="sec"><div class="lab">風格<span id="styCount"></span></div><div class="chips" id="styles"></div></div>
+  <div class="sec"><div class="lab">配色</div><div class="chips scroll" id="aiPal"></div></div>
+</section>
 
-<div class="toast" id="toast"></div>
+<section id="make" hidden>
+  <div class="tabs" id="tabs" role="tablist"><button data-v="t0">配色</button><button data-v="t1">底座</button><button data-v="t2">花紋</button><button data-v="t3">主圖</button></div>
+  <div id="t0"><div class="sec"><div class="chips scroll" id="mkPal" style="row-gap:12px"></div></div>
+    <div class="sec"><div class="lab">個別調整</div><div class="colors" id="cols"></div></div></div>
+  <div id="t1" hidden>
+    <div class="sec"><div class="lab">底色</div><div class="chips" data-key="base"><button data-v="flat">單色</button><button data-v="grad">漸層</button><button data-v="ai" id="baseAI">AI 圖</button><button data-v="none">透明</button></div></div>
+    <div data-r="corner,圓角,0,50,1,%"></div><div data-r="stroke,外框線,0,2,0.1,"></div></div>
+  <div id="t2" hidden>
+    <div class="sec"><div class="lab">花紋樣式</div><div class="chips" data-key="geo"><button data-v="none">無</button><button data-v="star">星芒</button><button data-v="poly">多邊形</button><button data-v="ring">圓環</button><button data-v="rays">放射光</button><button data-v="target">同心圓</button><button data-v="petal">花瓣</button><button data-v="dots">圓點</button><button data-v="wave">波浪</button><button data-v="stripe">斜紋</button></div></div>
+    <div id="geoOpts"><div data-r="pts,數量,3,20,1,"></div><div data-r="ratio,粗細,0.2,1,0.05,"></div><div data-r="rot,旋轉,0,360,1,°"></div></div></div>
+  <div id="t3" hidden>
+    <div class="sec"><div class="chips" data-key="core"><button data-v="icon">圖案</button><button data-v="text">文字</button><button data-v="none">無</button></div></div>
+    <div id="cIcon"><div class="sec"><div class="shapes" id="shapes"></div></div><div data-r="isize,大小,0.2,0.9,0.01,"></div></div>
+    <div id="cText"><div class="sec"><label class="lab" for="txt">文字<span>最多 3 個字，也可以用表情符號</span></label><input type="text" id="txt" autocomplete="off"></div><div data-r="fsize,大小,2,18,0.5,"></div></div>
+    <div id="cBoth"><div data-r="oy,上下位置,-8,8,0.1,"></div><div class="sec"><div class="lab">陰影</div><div class="chips" data-key="shadow"><button data-v="0">關</button><button data-v="1">開</button></div></div></div></div>
+</section>
+</main></div></div>
+
+<div class="bar"><div class="wrap"><button class="btn" id="gen">生成圖示</button><button class="btn" id="open">存成檔案</button></div></div>
+
+<div class="shade" id="exp" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="expT">
+  <div class="top"><h2 id="expT">存成檔案</h2><button class="x" data-close="exp">完成</button></div>
+  <div><div class="lab">外形</div><div class="chips" id="form"><button data-v="full">滿版方形</button><button data-v="round">圓角透明</button></div>
+  <p class="note" id="formNote"></p></div>
+  <div id="files" style="margin-top:6px"></div>
+  <p class="msg" id="expMsg" role="status"></p></div></div>
+
+<div class="shade" id="hold" hidden><div class="sheet" role="dialog" aria-modal="true"><p>長按圖片，選「加入照片」或「儲存影像」</p><img id="holdImg" alt="要儲存的圖示"><button class="btn sec2" data-close="hold">完成</button></div></div>
 
 <script>
-// ═══════════════════════════════════════════════════════════════
-// SHAPES
-// ═══════════════════════════════════════════════════════════════
-var SHP = {
-  triangle: {d:'M12,3 L21.5,20.5 H2.5 Z',          lbl:'三角', dx:0, dy:-0.4},
-  square:   {d:'M4,4H20V20H4Z',                      lbl:'方形', dx:0, dy:0},
-  circle:   {d:'M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Z', lbl:'圓形', dx:0, dy:0},
-  star5:    {d:'M12,2 L14.4,9.2H22L16,13.8 18.4,21 12,16.4 5.6,21 8,13.8 2,9.2H9.6Z', lbl:'五星', dx:0, dy:0},
-  star6:    {d:'M12,2 L14.196,7.804 20,6 16.196,11 20,16 14.196,14.196 12,20 9.804,14.196 4,16 7.804,11 4,6 9.804,7.804Z', lbl:'六芒', dx:0, dy:0},
-  diamond:  {d:'M12,1 L23,12 12,23 1,12Z',           lbl:'菱形', dx:0, dy:0},
-  heart:    {d:'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z', lbl:'愛心', dx:0, dy:0},
-  bolt:     {d:'M7,2v11h3v9l7-12h-4l4-8H7z',         lbl:'閃電', dx:0, dy:0},
-  moon:     {d:'M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z', lbl:'月亮', dx:0, dy:0},
-  cross:    {d:'M10,2V10H2V14H10V22H14V14H22V10H14V2Z', lbl:'十字', dx:0, dy:0},
-  shield:   {d:'M12,2L3,7v5c0,5.55 3.84,10.74 9,12 5.16-1.26 9-6.45 9-12V7L12,2Z', lbl:'盾牌', dx:0, dy:0},
-  crown:    {d:'M2 19h20l-2-8-4 4-4-8-4 8-4-4-2 8Z', lbl:'皇冠', dx:0, dy:0}
-};
+(function(){
+'use strict';
+var WORKER='https://arcar.kftseng2oo1.workers.dev/', MODEL='claude-sonnet-5-5';
+function $(i){return document.getElementById(i)}
+function each(l,f){Array.prototype.forEach.call(l,f)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function uri(s){return 'data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(s)))}
+function press(box,v){each(box.querySelectorAll('button'),function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-v')===String(v)))})}
 
-// ═══════════════════════════════════════════════════════════════
-// STATE — single source of truth, all typed correctly
-// ═══════════════════════════════════════════════════════════════
-var G = {
-  showCircle:  true,
-  circleColor: '#8d8eff',
-  corner:      2,
-  strokeW:     0,
-  strokeColor: '#ffffff',
-  gradStart:   '#D4D486',
-  gradEnd:     '#808000',
-  geoStyle:    'star',
-  pts:         8,
-  ratio:       0.70,
-  rot:         0,
-  coreType:    'text',
-  shape:       'triangle',
-  iconColor:   '#FFFF00',
-  iconSize:    0.45,
-  iconY:       0,
-  iconShadow:  false,
-  txt:         'AA',
-  txtColor:    '#FFFFFF',
-  fontSize:    6
-};
+/* ---------- 資料 ---------- */
+// 名稱, 底色1, 底色2, 花紋, 主圖, 給 AI 的說明
+var PAL=[
+['海港','#0f4c81','#2a9fd6','#7fd3f2','#ffffff','deep harbour blue, sky blue, white'],
+['柿子','#e8590c','#ffa94d','#ffd8a8','#fff8ef','persimmon orange, apricot, cream'],
+['茶園','#2b6e44','#8cc06d','#d3ecb0','#ffffff','tea green, fresh leaf green, white'],
+['櫻','#e64980','#ffb3c9','#ffe3ec','#ffffff','cherry pink, blush, white'],
+['葡萄','#5f3dc4','#b197fc','#dccfff','#ffffff','grape purple, lavender, white'],
+['廟口','#b3201f','#e0533d','#f6c344','#fff3c4','temple red, vermilion, gold'],
+['芒果','#f5a300','#ffd84d','#fff0b0','#5a3300','mango yellow, golden, dark brown'],
+['薄荷','#0b7a75','#5fd6c4','#c9f7ec','#ffffff','teal, mint, white'],
+['夜空','#101b45','#3b4fa8','#7488e0','#ffe27a','night navy, indigo, moon yellow'],
+['墨','#1d1f24','#565c68','#8a919e','#ffffff','ink black, greys, white'],
+['紙','#ffffff','#dfe5ee','#b9c4d4','#17202e','white, pale grey, ink'],
+['夕照','#7b2d8b','#ff7e5f','#ffc49b','#ffffff','dusk violet, coral, peach']];
+var THEMES=[['極光夜空','晴朗夜空，滿天繁星，極光圍繞'],['可愛貓咪','可愛貓咪的臉，大眼睛'],['水墨山水','古典中國風，水墨山水，竹林'],['雪山小屋','飄著雪的寧靜山中小屋，窗戶透著燈光'],['深海珊瑚','深海珊瑚礁，五彩魚群游動'],['晨光野花','清晨陽光升起，山谷野花遍地'],['火焰鳳凰','火焰鳳凰，展翅高飛'],['蓮花','一朵盛開的蓮花，花瓣層次分明'],['賽博城市','賽博龐克城市夜景，霓虹燈'],['宇宙星雲','一顆帶環的行星與星雲'],['禪風庭園','日式枯山水庭園與楓葉'],['精靈森林','森林裡發光的蘑菇與精靈'],['記帳','錢包與硬幣，記帳工具'],['時鐘','圓形時鐘，指針清楚'],['書本學習','翻開的書本與鉛筆'],['天氣','太陽從雲後面露出來'],['音樂','音符與聲波'],['健康','愛心與心跳線'],['幾何抽象','對稱的抽象幾何圖形']];
+var STY=[['極簡扁平','flat minimal, few shapes, solid colours'],['漸層豐富','rich smooth gradients'],['線條','clean uniform line art with thick strokes'],['玻璃','frosted glass layers, translucent overlapping panels'],['黏土立體','soft 3D clay, rounded volumes, gentle shading'],['剪紙','layered paper cut with soft shadows between layers'],['摺紙','origami facets'],['貼紙','die-cut sticker with thick white outline around the subject'],['可愛','kawaii, rounded, simple happy face'],['水彩','watercolour washes'],['水墨','Chinese ink wash brush'],['手繪','hand drawn, slightly wobbly lines'],['像素','pixel art on a coarse grid'],['霓虹','neon glow on dark'],['徽章','emblem badge, symmetrical'],['復古','vintage retro print, limited colours'],['等角','isometric view'],['大氣感','atmospheric depth, light and haze']];
+var S={ // 24x24
+heart:['愛心','M12 21C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-10 12.5z'],
+star:['五星','M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.800 9.400 9 8.600z'],
+bolt:['閃電','M14 1L4 14h7l-1 9 10-13h-7z'],moon:['月亮','M21 12.800A9 9 0 1 1 11.200 3 7 7 0 0 0 21 12.800z'],
+sun:['太陽','M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10zM11 1h2v4h-2zM11 19h2v4h-2zM1 11h4v2H1zM19 11h4v2h-4zM4.900 3.500l2.800 2.800-1.400 1.400-2.800-2.800zM17.700 16.300l2.800 2.800-1.400 1.400-2.800-2.800zM20.500 4.900l-2.800 2.800-1.400-1.400 2.800-2.800zM7.700 17.700l-2.800 2.800-1.400-1.400 2.800-2.800z'],
+drop:['水滴','M12 2c4 5 7 8.700 7 12.500a7 7 0 0 1-14 0C5 10.700 8 7 12 2z'],leaf:['葉子','M21 3C10 3 4 7 4 14c0 1.500.4 2.900 1 4l-3 3 1.500 1.500 3-3C7.700 20.500 9.200 21 11 21 18 21 21 14 21 3zM8 17.500L6.500 16 15 8.500z'],
+flower:['花','M7.81 6.23A4.2 4.2 0 1 1 16.19 6.23A4.2 4.2 0 1 1 18.78 14.20A4.2 4.2 0 1 1 12.00 19.13A4.2 4.2 0 1 1 5.22 14.20A4.2 4.2 0 1 1 7.81 6.23zM12 9.2a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6z'],
+house:['房子','M12 2L1.500 11.500H5V21h5v-6h4v6h5v-9.500h3.500z'],book:['書本','M11 5.500C9 4 6 3.500 2 3.700V19c4-.2 7 .3 9 1.800zM13 5.500C15 4 18 3.500 22 3.700V19c-4-.2-7 .3-9 1.800z'],
+note:['音符','M9 4l12-2v14.500a3.500 3.500 0 1 1-2.500-3.300V7l-7 1.200v10.300A3.500 3.500 0 1 1 9 15.200z'],camera:['相機','M8 4h8l1.500 3H21a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h3.500zM12 9a4.500 4.500 0 1 0 0 9 4.500 4.500 0 0 0 0-9zM12 11a2.500 2.500 0 1 1 0 5 2.500 2.500 0 0 1 0-5z'],
+chat:['對話','M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-8l-5 4.500V18H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z'],pin:['地標','M12 1.500A7.500 7.500 0 0 0 4.500 9c0 5.500 7.500 13.500 7.500 13.500S19.500 14.500 19.500 9A7.500 7.500 0 0 0 12 1.500zM12 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'],
+clock:['時鐘','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM11 6h2v5.500l4 2.400-1 1.700-5-3z'],bell:['鈴鐺','M12 2a1.800 1.800 0 0 1 1.800 1.900A6.500 6.500 0 0 1 18.500 10v5l2 2.500V19h-17v-1.500l2-2.500v-5a6.500 6.500 0 0 1 4.700-6.100A1.800 1.800 0 0 1 12 2zM9.500 20h5a2.500 2.500 0 0 1-5 0z'],
+check:['打勾','M9.500 19.500L2 12l2.800-2.800 4.700 4.700L19.200 4.200 22 7z'],shield:['盾牌','M12 1.500L3 5v6.500c0 5.200 3.800 9.500 9 11 5.200-1.500 9-5.800 9-11V5z'],crown:['皇冠','M2 19h20l1-12-6 5-5-8-5 8-6-5z'],
+play:['播放','M6 3v18l15-9z'],cup:['杯子','M3 7h14v2h1.500a3.500 3.500 0 0 1 0 7h-2A6.500 6.500 0 0 1 10 20a7 7 0 0 1-7-7zM17 11v3h1.500a1.500 1.500 0 0 0 0-3zM7 2h1.500v3.500H7zM11 2h1.500v3.500H11z'],
+fish:['魚','M1.500 6l5 3.800C8.500 7.500 11.300 6 14.500 6c3.500 0 6.500 2.500 8 6-1.500 3.500-4.500 6-8 6-3.200 0-6-1.500-8-3.800L1.500 18l1.500-6zM17.500 9.500a1.300 1.300 0 1 0 0 2.600 1.300 1.300 0 0 0 0-2.600z'],
+diamond:['菱形','M12 1l11 11-11 11L1 12z'],triangle:['三角','M12 2.500L22.500 21h-21z'],square:['方形','M4 4h16v16H4z'],circle:['圓形','M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z'],cross:['十字','M9 2h6v7h7v6h-7v7H9v-7H2V9h7z'],hexagram:['六芒','M12 1l3.200 5.500h6.300L18.300 12l3.200 5.500h-6.300L12 23l-3.200-5.500H2.500L5.700 12 2.500 6.500h6.300z']};
 
-// ═══════════════════════════════════════════════════════════════
-// GEO PATH — pure function, guaranteed integer pts
-// ═══════════════════════════════════════════════════════════════
-function geoPath(pts, ratio, rot, style) {
-  pts = pts | 0; // bitwise OR → integer conversion, fast
-  var cx=12, cy=12, rOut=8.5;
-  if (style === 'none') return '';
-  if (style === 'ring') {
-    var rIn = rOut * ratio;
-    return 'M '+(cx+rOut)+','+cy+
-           ' A '+rOut+','+rOut+' 0 1 0 '+(cx-rOut)+','+cy+
-           ' A '+rOut+','+rOut+' 0 1 0 '+(cx+rOut)+','+cy+' Z'+
-           ' M '+(cx+rIn)+','+cy+
-           ' A '+rIn+','+rIn+' 0 1 1 '+(cx-rIn)+','+cy+
-           ' A '+rIn+','+rIn+' 0 1 1 '+(cx+rIn)+','+cy+' Z';
-  }
-  var star = style === 'star';
-  var count = star ? pts*2 : pts;
-  var rotR = rot * Math.PI / 180;
-  var d = '';
-  for (var i=0; i<count; i++) {
-    var a = (Math.PI*2/count)*i - Math.PI/2 + rotR;
-    var r = (star && i%2===1) ? rOut*ratio : rOut;
-    d += (i===0?'M':'L') + (cx + r*Math.cos(a)).toFixed(3)+','+(cy + r*Math.sin(a)).toFixed(3);
-  }
-  return d+'Z';
-}
+/* ---------- 狀態 ---------- */
+var G={base:'grad',c1:PAL[0][1],c2:PAL[0][2],c3:PAL[0][3],c4:PAL[0][4],c5:'#ffffff',corner:22,stroke:0,geo:'rays',pts:12,ratio:.5,rot:0,core:'icon',shape:'house',isize:.58,txt:'好',fsize:13,oy:0,shadow:'0'};
+var mode='ai',ai='',wall='tint',form='full',aiPal=-1,busy=false,sty=[0];
 
-// ═══════════════════════════════════════════════════════════════
-// RENDER
-// ═══════════════════════════════════════════════════════════════
-var NS = 'http://www.w3.org/2000/svg';
+/* ---------- 手動設計 → SVG ---------- */
+function f(n){return +n.toFixed(3)}
+function polar(r,a){return f(12+r*Math.cos(a))+' '+f(12+r*Math.sin(a))}
+function geo(){
+  var n=G.pts,k=G.ratio,R=9.5,T=Math.PI*2,o=-Math.PI/2,i,d='',m='',c=' fill="'+G.c3+'"';
+  if(G.geo==='star'||G.geo==='poly'){var q=G.geo==='star'?n*2:n;for(i=0;i<q;i++)d+=(i?'L':'M')+polar(G.geo==='star'&&i%2?R*k:R,o+T*i/q);m='<path d="'+d+'Z"'+c+'/>'}
+  else if(G.geo==='ring'){var w=R*(k*.6);m='<circle cx="12" cy="12" r="'+f(R-w/2)+'" fill="none" stroke="'+G.c3+'" stroke-width="'+f(w)+'"/>'}
+  else if(G.geo==='rays'){for(i=0;i<n;i++){var a=o+T*i/n,h=T/n*k/2;d+='M12 12L'+polar(24,a-h)+'L'+polar(24,a+h)+'Z'}m='<path d="'+d+'"'+c+' opacity=".45"/>'}
+  else if(G.geo==='target'){var g=16/n;for(i=1;i<=n;i++)m+='<circle cx="12" cy="12" r="'+f(g*i)+'" fill="none" stroke="'+G.c3+'" stroke-width="'+f(g*k*.8)+'" opacity=".6"/>'}
+  else if(G.geo==='petal'){for(i=0;i<n;i++)m+='<ellipse cx="12" cy="6.500" rx="'+f(Math.min(4,T*5/n/1.6)*(.4+k*.8))+'" ry="5" transform="rotate('+f(360*i/n)+' 12 12)"'+c+' opacity=".7"/>'}
+  else{var s=48/(n+3),x,y;
+    for(y=-12;y<=36;y+=s){
+      if(G.geo==='dots')for(x=-12;x<=36;x+=s)m+='<circle cx="'+f(x)+'" cy="'+f(y)+'" r="'+f(s*k*.42)+'"/>';
+      else if(G.geo==='stripe')m+='<path d="M-12 '+f(y+12)+'L36 '+f(y-12)+'"/>';
+      else{d='M-14 '+f(y);for(x=-14;x<38;x+=s)d+='q'+f(s/4)+' '+f(-s*.4)+' '+f(s/2)+' 0t'+f(s/2)+' 0';m+='<path d="'+d+'"/>'}}
+    m=G.geo==='dots'?'<g'+c+' opacity=".6">'+m+'</g>':'<g fill="none" stroke="'+G.c3+'" stroke-width="'+f(s*k*.6)+'" opacity=".5">'+m+'</g>'}
+  return G.rot&&m?'<g transform="rotate('+G.rot+' 12 12)">'+m+'</g>':m}
+function manual(full){
+  var rx=full?0:f(24*G.corner/100),b='',c='',shape='<rect width="24" height="24" rx="'+rx+'"';
+  if(G.base==='flat')b='<rect width="24" height="24" fill="'+G.c1+'"/>';
+  if(G.base==='grad')b='<rect width="24" height="24" fill="url(#mg)"/>';
+  if(G.base==='ai'&&ai)b=ai.replace(/<svg\b([^>]*)>/i,function(_,a){return '<svg'+a.replace(/\s(width|height|x|y)="[^"]*"/g,'')+' width="24" height="24">'});
+  var fx=G.shadow==='1'?' filter="url(#ms)"':'';
+  if(G.core==='icon'){var z=G.isize,p=f(12*(1-z));c='<g'+fx+'><path fill-rule="evenodd" d="'+S[G.shape][1]+'" fill="'+G.c4+'" transform="translate('+p+' '+f(12*(1-z)+G.oy)+') scale('+z+')"/></g>'}
+  if(G.core==='text'&&G.txt){var len=Array.from(G.txt).length;c='<g'+fx+'><text x="12" y="'+f(12+G.oy)+'" dy=".36em" text-anchor="middle" font-family="-apple-system,\'PingFang TC\',\'Noto Sans TC\',\'Microsoft JhengHei\',sans-serif" font-weight="900" font-size="'+f(G.fsize/Math.pow(len,.6))+'" fill="'+G.c4+'">'+esc(G.txt)+'</text></g>'}
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 24 24"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+G.c1+'"/><stop offset="1" stop-color="'+G.c2+'"/></linearGradient><filter id="ms" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy=".5" stdDeviation=".6" flood-color="#000" flood-opacity=".45"/></filter><clipPath id="mc">'+shape+'/></clipPath></defs><g clip-path="url(#mc)">'+b+(G.geo==='none'?'':geo())+'</g>'+
+    (!full&&G.stroke>0?'<rect x="'+f(G.stroke/2)+'" y="'+f(G.stroke/2)+'" width="'+f(24-G.stroke)+'" height="'+f(24-G.stroke)+'" rx="'+f(Math.max(0,rx-G.stroke/2))+'" fill="none" stroke="'+G.c5+'" stroke-width="'+G.stroke+'"/>':'')+c+'</svg>'}
+function aiRound(){ // AI 圖加上圓角
+  return '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512" viewBox="0 0 512 512"><defs><clipPath id="mc"><rect width="512" height="512" rx="115"/></clipPath></defs><g clip-path="url(#mc)">'+ai+'</g></svg>'}
+function svg(full){return mode==='make'?manual(full):ai?(full?ai:aiRound()):''}
 
-function render() {
-  // gradient
-  document.getElementById('sStart').setAttribute('stop-color', G.gradStart);
-  document.getElementById('sEnd').setAttribute('stop-color',   G.gradEnd);
+/* ---------- 預覽 ---------- */
+function mix(h,k){var o='#';for(var i=1;i<7;i+=2)o+=('0'+Math.round(parseInt(h.substr(i,2),16)*k).toString(16)).slice(-2);return o}
+function paint(){
+  var r=svg(false),q=svg(true),st=$('stage'),none=!r;
+  $('empty').hidden=!none;$('open').disabled=none;
+  each([['pBig',r],['pHome',q],['p32',q],['p16',q]],function(x){var e=$(x[0]);e.style.visibility=none?'hidden':'';if(!none)e.src=uri(x[1])});
+  st.className='stage'+(wall==='pale'?' pale':'');
+  var t=mode==='make'?G.c1:'#4a6288';
+  var lum=parseInt(t.substr(1,2),16)*.3+parseInt(t.substr(3,2),16)*.59+parseInt(t.substr(5,2),16)*.11,k=lum>90?90/lum*.6:.6;
+  st.style.background=wall==='pale'?'#dde4ed':'linear-gradient(160deg,'+mix(t,k*1.15)+','+mix(t,k*.55)+')';
+  press($('wp'),wall)}
+var raf=0;function later(){if(!raf)raf=requestAnimationFrame(function(){raf=0;paint()})}
 
-  // base shape
-  var rect = document.getElementById('elRect');
-  var circ = document.getElementById('elCirc');
-  var useCirc = G.corner >= 45;
-  rect.style.display = (!useCirc && G.showCircle) ? '' : 'none';
-  circ.style.display = (useCirc  && G.showCircle) ? '' : 'none';
-  var base = useCirc ? circ : rect;
-  base.setAttribute('fill', G.circleColor);
-  if (!useCirc) {
-    base.setAttribute('rx', (G.corner * 0.28).toFixed(2));
-    base.setAttribute('ry', (G.corner * 0.28).toFixed(2));
-  }
-  if (G.strokeW > 0) {
-    base.setAttribute('stroke', G.strokeColor);
-    base.setAttribute('stroke-width', G.strokeW);
-  } else {
-    base.removeAttribute('stroke');
-    base.removeAttribute('stroke-width');
-  }
+function sync(){
+  press($('mode'),mode);$('ai').hidden=mode!=='ai';$('make').hidden=mode!=='make';$('gen').hidden=mode!=='ai';$('open').className='btn'+(mode==='ai'?' sec2':'');
+  each(document.querySelectorAll('[data-key]'),function(b){press(b,G[b.getAttribute('data-key')])});
+  $('baseAI').disabled=!ai;$('baseAI').style.opacity=ai?1:.45;
+  $('geoOpts').hidden=G.geo==='none';$('cIcon').hidden=G.core!=='icon';$('cText').hidden=G.core!=='text';$('cBoth').hidden=G.core==='none';
+  press($('shapes'),G.shape);
+  each($('cols').children,function(l){var k=l.getAttribute('data-c');l.querySelector('b').style.background=G[k];l.querySelector('input').value=G[k]});
+  each($('mkPal').children,function(b,i){b.setAttribute('aria-pressed',String([1,2,3,4].every(function(j){return PAL[i][j]===G['c'+j]})))});
+  each($('aiPal').children,function(b,i){b.setAttribute('aria-pressed',String(i-1===aiPal))});
+  each($('styles').children,function(b,i){b.setAttribute('aria-pressed',String(sty.indexOf(i)>=0))});
+  $('styCount').textContent=sty.length?'已選 '+sty.length+' 個':'沒選就由 AI 決定';
+  later()}
 
-  // geo
-  var geo = document.getElementById('elGeo');
-  var d = geoPath(G.pts, G.ratio, G.rot, G.geoStyle);
-  geo.setAttribute('d', d);
-  geo.style.display = d ? '' : 'none';
+/* ---------- 建立控制項 ---------- */
+function mk(box,cls,html,fn){var b=document.createElement('button');b.type='button';b.className=cls;b.innerHTML=html;b.addEventListener('click',fn);box.appendChild(b);return b}
+THEMES.forEach(function(t){mk($('themes'),'chip',t[0],function(){$('desc').value=t[1]})});
+STY.forEach(function(t,i){mk($('styles'),'chip',t[0],function(){var p=sty.indexOf(i);if(p>=0)sty.splice(p,1);else{if(sty.length>=3)sty.shift();sty.push(i)}sync()})});
+mk($('aiPal'),'pal','<b class="auto">自動</b>AI 決定',function(){aiPal=-1;sync()});
+PAL.forEach(function(p,i){var sw='<b style="background:radial-gradient(circle,'+p[4]+' 0 24%,transparent 25%),linear-gradient(135deg,'+p[1]+','+p[2]+')"></b>'+p[0];
+  mk($('aiPal'),'pal',sw,function(){aiPal=i;sync()});
+  mk($('mkPal'),'pal',sw,function(){for(var j=1;j<5;j++)G['c'+j]=p[j];sync()})});
+[['c1','底色'],['c2','漸層'],['c3','花紋'],['c4','主圖'],['c5','外框線']].forEach(function(c){var l=document.createElement('label');l.className='col';l.setAttribute('data-c',c[0]);l.innerHTML='<b></b>'+c[1]+'<input type="color">';l.querySelector('input').addEventListener('input',function(){G[c[0]]=this.value;sync()});$('cols').appendChild(l)});
+Object.keys(S).forEach(function(k){mk($('shapes'),'','<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="'+S[k][1]+'"/></svg>'+S[k][0],function(){G.shape=k;sync()}).setAttribute('data-v',k)});
+each(document.querySelectorAll('[data-r]'),function(d){var a=d.getAttribute('data-r').split(','),k=a[0];d.className='sec';
+  d.innerHTML='<label class="lab" for="r-'+k+'">'+a[1]+'<span></span></label><input type="range" id="r-'+k+'" min="'+a[2]+'" max="'+a[3]+'" step="'+a[4]+'">';
+  var i=d.querySelector('input'),s=d.querySelector('span');i.value=G[k];
+  function up(){G[k]=parseFloat(i.value);s.textContent=G[k]+a[5];later()}s.textContent=G[k]+a[5];i.addEventListener('input',up);i.addEventListener('change',up)});
+each(document.querySelectorAll('[data-key]'),function(box){each(box.children,function(b){b.className='chip';b.addEventListener('click',function(){G[box.getAttribute('data-key')]=b.getAttribute('data-v');sync()})})});
+each($('mode').children,function(b){b.addEventListener('click',function(){mode=b.getAttribute('data-v');sync()})});
+each($('wp').children,function(b){b.addEventListener('click',function(){wall=b.getAttribute('data-v');paint()})});
+function tab(v){each($('tabs').children,function(b){var k=b.getAttribute('data-v');b.setAttribute('role','tab');b.setAttribute('aria-selected',String(k===v));$(k).hidden=k!==v})}
+each($('tabs').children,function(b){b.addEventListener('click',function(){tab(b.getAttribute('data-v'))})});tab('t0');
+$('txt').value=G.txt;
+$('txt').addEventListener('input',function(e){if(e.isComposing)return;fixTxt()});
+$('txt').addEventListener('compositionend',fixTxt);
+function fixTxt(){var a=Array.from($('txt').value);if(a.length>3){a=a.slice(0,3);$('txt').value=a.join('')}G.txt=a.join('');later()}
 
-  // info pts
-  var infPts = document.getElementById('inf-pts');
-  if (G.geoStyle === 'none') infPts.textContent = '–';
-  else infPts.textContent = G.geoStyle==='star' ? G.pts*2 : G.pts;
+/* ---------- AI 生成 ---------- */
+function msg(t,c){$('msg').textContent=t;$('msg').className='msg '+(c||'')}
+function clean(raw){ // 補齊命名空間與尺寸，拿掉腳本與外部資源；否則 PNG 會畫不出來
+  if(!/^<svg[^>]*\sxmlns=/i.test(raw))raw=raw.replace(/^<svg/i,'<svg xmlns="http://www.w3.org/2000/svg"');
+  if(/xlink:/.test(raw)&&!/xmlns:xlink/.test(raw))raw=raw.replace(/^<svg/i,'<svg xmlns:xlink="http://www.w3.org/1999/xlink"');
+  var d=new DOMParser().parseFromString(raw,'image/svg+xml'),r=d.documentElement;
+  if(d.querySelector('parsererror')||r.nodeName.toLowerCase()!=='svg'){r=new DOMParser().parseFromString(raw,'text/html').querySelector('svg');if(!r)throw new Error('AI 給的圖檔壞掉了，請再生成一次')}
+  each(r.querySelectorAll('script,foreignObject,iframe,image,a,animate,animateTransform,animateMotion,set'),function(e){if(e.parentNode)e.parentNode.removeChild(e)});
+  each([r].concat(Array.prototype.slice.call(r.querySelectorAll('*'))),function(e){each(Array.prototype.slice.call(e.attributes),function(a){
+    if(/^on/i.test(a.name)||(/href$/i.test(a.name)&&a.value.charAt(0)!=='#'))e.removeAttribute(a.name)})});
+  if(!r.getAttribute('viewBox'))r.setAttribute('viewBox','0 0 '+(parseFloat(r.getAttribute('width'))||512)+' '+(parseFloat(r.getAttribute('height'))||512));
+  r.removeAttribute('style');r.setAttribute('width','512');r.setAttribute('height','512');
+  return new XMLSerializer().serializeToString(r)}
+function generate(){
+  if(busy)return;
+  var desc=$('desc').value.trim();
+  if(!desc){msg('先寫下想要的圖示，或點一個主題','bad');$('desc').focus();return}
+  busy=true;$('gen').disabled=true;
+  var t0=Date.now(),ctl=window.AbortController?new AbortController():null,
+    tick=setInterval(function(){msg('正在畫圖，已經 '+Math.round((Date.now()-t0)/1000)+' 秒')},1000),
+    stop=setTimeout(function(){if(ctl)ctl.abort()},120000);
+  msg('正在畫圖');
+  var o={method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:MODEL,max_tokens:8000,
+    system:'You are an expert SVG app icon designer. Output ONLY raw SVG code, no markdown fences, no explanation.',
+    messages:[{role:'user',content:'Design a square app icon for: '+desc+'\nStyle: '+(sty.map(function(i){return STY[i][1]}).join('; ')||'your choice, fitting the subject')+'\nColours: '+(aiPal<0?'your choice, fitting the subject':PAL[aiPal][5])+
+    '\nRequirements:\n- viewBox="0 0 512 512", xmlns="http://www.w3.org/2000/svg"\n- The background must fill the whole 512x512 square edge to edge: no rounded corners, no margin, no transparent corners (the phone rounds it)\n- Keep the main subject inside the central 400x400 area\n- One clear subject, readable at 32px\n- Self-contained: no external resources, no scripts, no animation, no <image>, no fonts\n- Every id must be unique and start with "a-"\n- Under 120 lines. Output ONLY the <svg>...</svg> element.'}]})};
+  if(ctl)o.signal=ctl.signal;
+  fetch(WORKER,o).then(function(r){return r.text().then(function(t){var d;try{d=JSON.parse(t)}catch(e){throw new Error('伺服器回應異常（'+r.status+'），請稍後再試')}return d})})
+  .then(function(d){
+    if(d.error)throw new Error('AI 無法生成：'+(d.error.message||d.error));
+    var m=(d.content||[]).map(function(b){return b.text||''}).join('').match(/<svg[\s\S]*<\/svg>/i);
+    if(!m)throw new Error(d.stop_reason==='max_tokens'?'圖太複雜，沒有畫完。請把描述寫簡單一點再試':'AI 沒有給出圖，請再生成一次');
+    ai=clean(m[0]);msg('畫好了，不滿意可以再生成一次','ok');$('gen').textContent='重新生成';$('toMake').hidden=false;sync()})
+  .catch(function(e){msg(e.name==='AbortError'?'等太久了，請再試一次':e instanceof TypeError?'連不上網路，請檢查連線後再試':e.message,'bad')})
+  .then(function(){busy=false;$('gen').disabled=false;clearInterval(tick);clearTimeout(stop)})}
+$('gen').addEventListener('click',generate);
+$('toMake').addEventListener('click',function(){G.base='ai';G.geo='none';mode='make';tab('t3');sync();window.scrollTo(0,0)});
 
-  // slot
-  var slot = document.getElementById('elSlot');
-  slot.innerHTML = '';
-  if (G.coreType === 'icon') {
-    var sd = SHP[G.shape];
-    if (sd) {
-      var p = document.createElementNS(NS,'path');
-      p.setAttribute('d', sd.d);
-      p.setAttribute('fill', G.iconColor);
-      if (G.iconShadow) p.setAttribute('filter','url(#fShadow)');
-      var sc = G.iconSize;
-      var xo = 12*(1-sc) + sd.dx;
-      var yo = 12*(1-sc) + sd.dy + G.iconY;
-      p.setAttribute('transform','translate('+xo.toFixed(3)+','+yo.toFixed(3)+') scale('+sc+')');
-      slot.appendChild(p);
-    }
-  } else if (G.coreType === 'text') {
-    var t = document.createElementNS(NS,'text');
-    t.setAttribute('x','12'); t.setAttribute('y','12'); t.setAttribute('dy','0.38em');
-    t.setAttribute('text-anchor','middle'); t.setAttribute('font-weight','900');
-    // Auto-scale by char count: 1 char=full size, 2 chars≈71%, 3 chars≈55%
-    var len = G.txt.length || 1;
-    var autoSize = (G.fontSize / Math.pow(len, 0.52)).toFixed(2);
-    t.setAttribute('font-size', autoSize);
-    t.setAttribute('fill', G.txtColor);
-    t.textContent = G.txt;
-    slot.appendChild(t);
-  }
+/* ---------- 存檔 ---------- */
+var IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function png(size,full){return new Promise(function(ok,no){
+  var im=new Image();im.onerror=function(){no(new Error('這張圖無法轉成 PNG，請重新生成'))};
+  im.onload=function(){var c=document.createElement('canvas');c.width=c.height=size;var x=c.getContext('2d');
+    x.drawImage(im,0,0,size,size);
+    if(full){ // 主畫面圖示不能透明：取上緣中央的顏色補在底下
+      var p=x.getImageData(size>>1,Math.round(size*.03),1,1).data;x.globalCompositeOperation='destination-over';
+      x.fillStyle=p[3]>200?'rgb('+p[0]+','+p[1]+','+p[2]+')':'#fff';x.fillRect(0,0,size,size)}
+    var u=c.toDataURL('image/png'),bin=atob(u.split(',')[1]),a=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+    ok({blob:new Blob([a],{type:'image/png'}),url:u})};
+  im.src=uri(svg(full))})}
+var OUT=[['apple-touch-icon.png',180,'iPhone 主畫面','180 PNG，一律滿版'],['icon-192.png',192,'PWA 小圖','192 PNG'],['icon-512.png',512,'PWA 大圖','512 PNG'],['icon-1024.png',1024,'高解析','1024 PNG'],['icon.svg',0,'向量檔','SVG，放大不失真']],round=0;
+function emsg(t,c){$('expMsg').textContent=t;$('expMsg').className='msg '+(c||'')}
+function save(file,item){
+  if(IOS){
+    var fl=null;try{fl=new File([item.blob],file,{type:item.blob.type})}catch(e){}
+    if(fl&&navigator.canShare&&navigator.canShare({files:[fl]})){
+      navigator.share({files:[fl]}).then(function(){emsg('已送出 '+file,'ok')}).catch(function(e){if(e.name!=='AbortError')fallback(file,item)});return}
+    fallback(file,item);return}
+  var a=document.createElement('a'),u=URL.createObjectURL(item.blob);a.href=u;a.download=file;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(u)},10000);emsg('已下載 '+file,'ok')}
+function fallback(file,item){if(/svg$/.test(file)){copy();return}$('holdImg').src=item.url;$('hold').hidden=false}
+function copy(){var s=svg(form==='full');
+  function old(){var t=document.createElement('textarea');t.value=s;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,s.length);var ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(t);emsg(ok?'已複製 SVG 程式碼':'瀏覽器不允許複製，請改存 SVG 檔',ok?'ok':'bad')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(function(){emsg('已複製 SVG 程式碼','ok')},old);else old()}
+function list(){
+  var id=++round,box=$('files');box.innerHTML='';emsg('');press($('form'),form);
+  $('formNote').textContent=form==='full'?'手機會自動裁成圓角，做 App 圖示選這個。外框線不會輸出。':'四角透明，適合放在網頁或文件裡。';
+  OUT.forEach(function(o){
+    var full=o[1]===180||form==='full',r=document.createElement('div');r.className='row';
+    r.innerHTML='<img alt=""><div>'+o[2]+'<small>'+o[3]+'</small></div><button type="button" disabled>儲存</button>';box.appendChild(r);
+    var b=r.querySelector('button');
+    // 先備好檔案，點下去才能立刻叫出 iPhone 的分享選單
+    var job=o[1]?png(o[1],full):Promise.resolve({blob:new Blob([svg(full)],{type:'image/svg+xml'}),url:uri(svg(full))});
+    job.then(function(it){if(id!==round)return;r.querySelector('img').src=it.url;b.disabled=false;b.addEventListener('click',function(){save(o[0],it)})})
+      .catch(function(e){if(id===round)emsg(e.message,'bad')})});
+  var c=document.createElement('div');c.style.marginTop='14px';mk(c,'btn sec2','複製 SVG 程式碼',copy);box.appendChild(c)}
+$('open').addEventListener('click',function(){$('exp').hidden=false;document.body.style.overflow='hidden';list()});
+function close(i){$(i).hidden=true;if(i==='exp')document.body.style.overflow=''}
+each(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',function(){close(b.getAttribute('data-close'))})});
+each(['exp','hold'],function(i){$(i).addEventListener('click',function(e){if(e.target===$(i))close(i)})});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close($('hold').hidden?'exp':'hold')});
+each($('form').children,function(b){b.className='chip';b.addEventListener('click',function(){form=b.getAttribute('data-v');list()})});
 
-  // shape grid icon color sync
-  document.querySelectorAll('#shapeGrid .sbtn svg path').forEach(function(p){
-    p.setAttribute('fill', G.iconColor);
-  });
-
-  renderSizes();
-}
-
-function renderSizes() {
-  var row = document.getElementById('szrow');
-  row.innerHTML = '';
-  [64,32,16].forEach(function(sz){
-    var cl = document.getElementById('svgMain').cloneNode(true);
-    cl.setAttribute('width',sz); cl.setAttribute('height',sz);
-    cl.removeAttribute('id');
-    cl.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});
-    var item = document.createElement('div');
-    item.className = 'szitem';
-    var lbl = document.createElement('div');
-    lbl.className = 'szlb'; lbl.textContent = sz+'px';
-    item.appendChild(cl); item.appendChild(lbl);
-    row.appendChild(item);
-  });
-}
-
-// ═══════════════════════════════════════════════════════════════
-// HELPERS
-// ═══════════════════════════════════════════════════════════════
-function toast(msg) {
-  var el = document.getElementById('toast');
-  el.textContent = msg; el.classList.add('show');
-  setTimeout(function(){ el.classList.remove('show'); }, 2200);
-}
-
-function exportSVG() {
-  var cl = document.getElementById('svgMain').cloneNode(true);
-  cl.setAttribute('width','512'); cl.setAttribute('height','512');
-  return cl.outerHTML;
-}
-
-// iOS-safe copy
-function copySVG() {
-  var s = exportSVG();
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(s).then(function(){ toast('✓ SVG 已複製'); }).catch(function(){ fallbackCopy(s); });
-  } else { fallbackCopy(s); }
-}
-function fallbackCopy(s) {
-  var ta = document.createElement('textarea');
-  ta.value = s; ta.style.cssText='position:fixed;opacity:0;top:0;left:0';
-  document.body.appendChild(ta); ta.focus(); ta.select();
-  try { document.execCommand('copy'); toast('✓ SVG 已複製'); } catch(e){ toast('⚠ 請手動複製'); }
-  document.body.removeChild(ta);
-}
-
-// iOS-safe download
-function dlSVG() {
-  var s = exportSVG();
-  var b64 = btoa(unescape(encodeURIComponent(s)));
-  var a = document.createElement('a');
-  a.href = 'data:image/svg+xml;base64,'+b64;
-  a.download = 'icon-512.svg';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  toast('✓ icon-512.svg 下載中');
-}
-
-// ═══════════════════════════════════════════════════════════════
-// INIT — runs after DOM ready
-// ═══════════════════════════════════════════════════════════════
-document.addEventListener('DOMContentLoaded', function() {
-
-  // ── Shape grid ───────────────────────────────────────────────
-  var grid = document.getElementById('shapeGrid');
-  Object.keys(SHP).forEach(function(key) {
-    var sh = SHP[key];
-    var btn = document.createElement('div');
-    btn.className = 'sbtn' + (key===G.shape ? ' on' : '');
-    btn.innerHTML =
-      '<svg viewBox="0 0 24 24" fill="'+G.iconColor+'" xmlns="http://www.w3.org/2000/svg"><path d="'+sh.d+'"/></svg>'+
-      '<div class="slbl">'+sh.lbl+'</div>';
-    btn.addEventListener('pointerup', function(e){
-      e.preventDefault();
-      document.querySelectorAll('#shapeGrid .sbtn').forEach(function(b){ b.classList.remove('on'); });
-      btn.classList.add('on');
-      G.shape = key;
-      render();
-    });
-    grid.appendChild(btn);
-  });
-
-  // ── Pill rows ────────────────────────────────────────────────
-  function initPills(rowId, stateKey, cb) {
-    var row = document.getElementById(rowId);
-    row.addEventListener('pointerup', function(e) {
-      var el = e.target;
-      // walk up to find .pil
-      while (el && el !== row) {
-        if (el.classList && el.classList.contains('pil')) {
-          e.preventDefault();
-          row.querySelectorAll('.pil').forEach(function(p){ p.classList.remove('on'); });
-          el.classList.add('on');
-          G[stateKey] = el.getAttribute('data-v');
-          if (cb) cb(G[stateKey]);
-          render();
-          return;
-        }
-        el = el.parentElement;
-      }
-    });
-  }
-
-  initPills('pills-geoStyle', 'geoStyle');
-  initPills('pills-coreType', 'coreType', function(v){
-    document.getElementById('box-icon').style.display = v==='icon' ? 'block' : 'none';
-    document.getElementById('box-text').style.display = v==='text' ? 'block' : 'none';
-  });
-
-  // bg pills
-  var bgrow = document.getElementById('bgrow');
-  bgrow.addEventListener('pointerup', function(e){
-    var el = e.target;
-    while (el && el !== bgrow) {
-      if (el.classList && el.classList.contains('bgpil')) {
-        e.preventDefault();
-        bgrow.querySelectorAll('.bgpil').forEach(function(p){ p.classList.remove('on'); });
-        el.classList.add('on');
-        document.getElementById('stage').className = 'stage ' + el.getAttribute('data-v');
-        return;
-      }
-      el = el.parentElement;
-    }
-  });
-
-  // ── Toggles ──────────────────────────────────────────────────
-  function initToggle(rowId, stateKey) {
-    var row = document.getElementById(rowId);
-    var dot = row.querySelector('.togl');
-    row.addEventListener('pointerup', function(e){
-      e.preventDefault();
-      G[stateKey] = !G[stateKey];
-      dot.classList.toggle('on', G[stateKey]);
-      render();
-    });
-  }
-  initToggle('tog-showCircle', 'showCircle');
-  initToggle('tog-iconShadow', 'iconShadow');
-
-  // ── Color pickers ────────────────────────────────────────────
-  function initColor(colorId, stateKey) {
-    var inp = document.getElementById(colorId);
-    var wrap = document.getElementById('wrap-'+colorId);
-    var swch = wrap ? wrap.querySelector('.swch') : null;
-    var hex  = document.getElementById('hex-'+colorId);
-    inp.addEventListener('input', function(){
-      G[stateKey] = inp.value;
-      if (swch) swch.style.background = inp.value;
-      if (hex)  hex.textContent = inp.value.toUpperCase();
-      render();
-    });
-    if (wrap) {
-      wrap.addEventListener('pointerup', function(e){
-        if (e.target === inp) return;
-        e.preventDefault();
-        inp.click();
-      });
-    }
-  }
-  initColor('circleColor', 'circleColor');
-  initColor('strokeColor', 'strokeColor');
-  initColor('gradStart',   'gradStart');
-  initColor('gradEnd',     'gradEnd');
-  initColor('iconColor',   'iconColor');
-  initColor('textColor',   'txtColor');
-
-  // ── Ranges ───────────────────────────────────────────────────
-  function initRange(rangeId, labelId, stateKey, parse, fmt) {
-    var inp = document.getElementById(rangeId);
-    var lbl = document.getElementById(labelId);
-    function upd() {
-      var v = parse(inp.value);
-      G[stateKey] = v;
-      lbl.textContent = fmt ? fmt(v) : v;
-      render();
-    }
-    inp.addEventListener('input',  upd);
-    inp.addEventListener('change', upd); // iOS fires change on thumb release
-  }
-  var toInt   = function(v){ return v|0; };
-  var toFloat = function(v){ return parseFloat(v); };
-  var f1  = function(v){ return v.toFixed(1); };
-  var f2  = function(v){ return v.toFixed(2); };
-
-  initRange('r-corner', 'v-corner', 'corner',    toInt,   null);
-  initRange('r-stroke', 'v-stroke', 'strokeW',   toFloat, f1);
-  initRange('r-pts',    'v-pts',    'pts',        toInt,   null);
-  initRange('r-ratio',  'v-ratio',  'ratio',      toFloat, f2);
-  initRange('r-rot',    'v-rot',    'rot',        toInt,   null);
-  initRange('r-isize',  'v-isize',  'iconSize',   toFloat, f2);
-  initRange('r-iy',     'v-iy',     'iconY',      toFloat, f1);
-  initRange('r-fs',     'v-fs',     'fontSize',   toFloat, null);
-
-  // ── Text input ───────────────────────────────────────────────
-  document.getElementById('innerText').addEventListener('input', function(e){
-    G.txt = e.target.value;
-    render();
-  });
-
-  // ── Buttons ──────────────────────────────────────────────────
-  document.getElementById('btn-copy').addEventListener('pointerup', function(e){
-    e.preventDefault(); copySVG();
-  });
-  document.getElementById('btn-dl').addEventListener('pointerup', function(e){
-    e.preventDefault(); dlSVG();
-  });
-
-  // ── Initial render ───────────────────────────────────────────
-  render();
-
-}); // end DOMContentLoaded
+sync();
+if('serviceWorker' in navigator&&/^http/.test(location.protocol))window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});
+})();
 </script>
-
-
-</body></html>
+</body>
+</html>
