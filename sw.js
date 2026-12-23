@@ -1,7 +1,7 @@
 // Icon 產生器 Service Worker
-// 改版時把 v2 往上加。快取名稱以 icon-app- 開頭，只清自己的，不動同網域其他 App 的快取。
+// 改版時把 v3 往上加，index.html 與 manifest.json 裡的 ?v=3 也一起加。快取名稱以 icon-app- 開頭，只清自己的，不動同網域其他 App 的快取。
 const PREFIX = 'icon-app-';
-const CACHE = PREFIX + 'v2';
+const CACHE = PREFIX + 'v3';
 const OLD = ['icon-v1'];
 const FILES = ['./', './index.html', './manifest.json', './offline.html', './apple-touch-icon.png', './icon-192.png', './icon-512.png'];
 

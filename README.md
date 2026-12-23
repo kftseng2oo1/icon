@@ -6,5 +6,5 @@
 網址：https://kftseng2oo1.github.io/icon/
 
 - `index.html`：整個 App（單檔，無外部套件）
-- `sw.js`：網路優先、離線用快取。改版時把 `CACHE` 的 `v2` 往上加
+- `sw.js`：網路優先、離線用快取。改版時把 `CACHE` 的 `v3` 往上加，`index.html` 與 `manifest.json` 裡的 `?v=3` 也一起加，手機才會抓新圖示
 - AI 生成走 `arcar.kftseng2oo1.workers.dev`
